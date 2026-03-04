@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dapoer Jadoel - Resep Masakan Tradisional Indonesia</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS untuk Tema Tradisional Indonesia --- */
+        :root {
+            --primary-color: #4a2c2a; /* Cokelat Tua */
+            --secondary-color: #fdf6e3; /* Krem Kertas Tua */
+            --accent-color: #d4a017; /* Emas */
+            --text-color: #333;
+            --light-text-color: #f4f4f4;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: var(--primary-color);
+            color: var(--light-text-color);
+            padding: 20px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3rem;
+            letter-spacing: 2px;
+            color: var(--accent-color);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            background-color: var(--secondary-color);
+            border-radius: 50px;
+            padding: 5px 15px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        #searchInput {
+            border: none;
+            background: none;
+            padding: 10px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            width: 250px;
+        }
+
+        #searchButton {
+            background-color: var(--accent-color);
+            border: none;
+            color: var(--primary-color);
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        #searchButton:hover {
+            background-color: #b8890f;
+            transform: scale(1.05);
+        }
+
+        /* --- Main Content --- */
+        main {
+            padding: 40px 0;
+        }
+
+        .view {
+            display: none; /* Semua view disembunyikan secara default */
+        }
+
+        .view.active {
+            display: block; /* Hanya view yang aktif yang ditampilkan */
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Home View --- */
+        #homeView h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* --- Recipe Grid --- */
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .recipe-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .recipe-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .recipe-card-content {
+            padding: 20px;
+        }
+
+        .recipe-card h3 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .recipe-card .category {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* --- Recipe Detail View --- */
+        #recipeDetail {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        #recipeDetail img {
+            max-width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        #recipeDetail h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 10px;
+        }
+
+        .detail-section {
+            margin-bottom: 30px;
+        }
+
+        .detail-section h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .detail-section ul, .detail-section ol {
+            padding-left: 20px;
+        }
+
+        .detail-section li {
+            margin-bottom: 10px;
+        }
+
+        .back-button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--light-text-color);
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+
+        .back-button:hover {
+            background-color: #3a1f1d;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--primary-color);
+            color: var(--light-text-color);
+            margin-top: 40px;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            .header-content {
+                justify-content: center;
+                text-align: center;
+            }
+            #searchInput {
+                width: 200px;
+            }
+            .recipe-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <h1>Dapoer Jadoel</h1>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Cari resep makanan/minuman...">
+                <button id="searchButton">Cari</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- View 1: Halaman Utama / Hasil Pencarian -->
+        <section id="searchResultsView" class="view active">
+            <h2 id="resultsTitle">Resep Unggulan</h2>
+            <div id="recipeGrid" class="recipe-grid">
+                <!-- Resep akan dimuat di sini oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- View 2: Detail Resep -->
+        <section id="recipeDetailView" class="view">
+            <div id="recipeDetail">
+                <!-- Detail resep akan dimuat di sini oleh JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Dapoer Jadoel. Semua Hak Dilindungi.</p>
+    </footer>
+
+    <script>
+        // --- JAVASCRIPT LOGIC ---
+
+        // DATA RESEP (Anda bisa menambahkan 350 resep di sini)
+        // Struktur data: id, title, category ('makanan' atau 'minuman'), image, description, ingredients, tools, steps
+        const recipesData = [
+            // --- CONTOH RESEP MAKANAN ---
+            {
+                id: 'rendang_01',
+                title: 'Rendang Padang',
+                category: 'makanan',
+                image: 'https://via.placeholder.com/400x300.png?text=Rendang',
+                description: 'Daging sapi empuk dengan bumbu rempah khas Padang yang meresap sempurna.',
+                ingredients: ['1 kg Daging Sapi', '2 liter Santan Kental', '1 kg Cabai Merah', '15 siung Bawang Putih', '10 butir Bawang Merah', '5 cm Lengkuas', '5 cm Jahe', '4 batang Serai', '4 lembar Daun Jeruk', '3 lembar Daun Salam', 'Garam secukupnya', 'Gula Pasir secukupnya'],
+                tools: ['Panci Besar', 'Penggiling Bumbu', 'Spatu Kayu', 'Pisau Daging', 'Talenan'],
+                steps: [
+                    'Potong daging sapi menjadi bagian-bagian sesuai selera, cuci hingga bersih.',
+                    'Haluskan semua bumbu: cabai, bawang merah, bawang putih, lengkuas, jahe.',
+                    'Panaskan santan kental dalam panci besar dengan api sedang, aduk terus agar tidak pecah.',
+                    'Masukkan bumbu halus, serai, daun jeruk, dan daun salam ke dalam santan. Aduk rata.',
+                    'Masukkan potongan daging sapi. Masak dengan api kecil sambil sesekali diaduk.',
+                    'Masak hingga santan menyusut dan bumbu meresap ke dalam daging (proses ini memakan waktu sekitar 3-4 jam).',
+                    'Kuah akan mengering dan menjadi berminyak dengan warna cokelat gelap. Rendang siap disajikan.'
+                ]
+            },
+            {
+                id: 'sate_02',
+                title: 'Sate Ayam Madura',
+                category: 'makanan',
+                image: 'https://via.placeholder.com/400x300.png?text=Sate+Ayam',
+                description: 'Sate ayam yang lembut dengan bumbu kacang khas Madura yang gurih dan manis.',
+                ingredients: ['500 gr Daging Ayam Fillet', '100 gr Kacang Tanah', '5 siung Bawang Putih', '3 buah Cabai Merah', '2 sdm Kecap Manis', '1 sdt Gula Merah', 'Garam secukupnya', 'Air secukupnya', 'Tusuk Sate'],
+                tools: ['Panggangan (Arang/Kompor)', 'Blender', 'Mangkuk', 'Sikat Oles'],
+                steps: [
+                    'Potong daging ayam menjadi dadu kecil, tusuk dengan tusuk sate.',
+                    'Haluskan kacang tanah, bawang putih, cabai merah, gula merah, dan garam dengan sedikit air hingga menjadi pasta.',
+                    'Masak pasta kacang dengan api kecil, tambahkan air hingga kekentalan sedang. Masukkan kecap manis, aduk rata.',
+                    'Panggang sate ayam di atas panggangan hingga setengah matang.',
+                    'Oleskan sate dengan bumbu kacang, panggang kembali hingga matang merata.',
+                    'Sajikan sate dengan sisa bumbu kacang, kecap, dan irisan bawang merah.'
+                ]
+            },
+            {
+                id: 'gado_03',
+                title: 'Gado-Gado Jakarta',
+                category: 'makanan',
+                image: 'https://via.placeholder.com/400x300.png?text=Gado-Gado',
+                description: 'Sayuran segar dengan bumbu kacang yang kental, dilengkapi telur, tahu, dan kerupuk.',
+                ingredients: ['100 gr Bayam', '100 gr Kacang Panjang', '100 gr Tauge', '1 buah Kubis', '2 buah Kentang', '2 butir Telur Rebus', '5 buah Tahu Goreng', '100 gr Kacang Tanah', '3 siung Bawang Putih', '1 sdm Gula Merah', 'Garam secukupnya', 'Air Asam Jawa', 'Kerupuk'],
+                tools: ['Panci Kukus/Perebus', 'Blender', 'Mangkuk Saji'],
+                steps: [
+                    'Rebus atau kukus semua sayuran (bayam, kacang panjang, tauge, kubis, kentang) hingga matang. Tiriskan.',
+                    'Goreng tahu hingga kuning keemasan. Sisihkan.',
+                    'Haluskan kacang tanah, bawang putih, gula merah, dan garam. Tambahkan air panas dan air asam jawa sedikit-sedikit sambil diaduk hingga mencapai kekentalan yang diinginkan.',
+                    'Penyajian: Tata sayuran, kentang, tahu, dan telur rebus di piring.',
+                    'Siram dengan bumbu kacang yang sudah dibuat.',
+                    'Taburi dengan bawang goreng dan kerupuk. Gado-gado siap dinikmati.'
+                ]
+            },
+            // --- CONTOH RESEP MINUMAN ---
+            {
+                id: 'es_campur_01',
+                title: 'Es Campur',
+                category: 'minuman',
+                image: 'https://via.placeholder.com/400x300.png?text=Es+Campur',
+                description: 'Minuman segar dengan campuran buah, cincau, kacang, dan susu kental manis.',
+                ingredients: ['100 gr Pacar Cina Mutiara', '100 gr Cincau Hitam', '1 buah Nanas', '1 buah Kedondong', '10 biji Kacang Tanah', 'Es Batu secukupnya', 'Susu Kental Manis', 'Sirup Merah'],
+                tools: ['Panci', 'Pisau', 'Mangkuk', 'Sendok'],
+                steps: [
+                    'Rebus pacar cina mutiara hingga matang dan bening. Tiriskan dan rendam dengan air gula.',
+                    'Potong-potong buah nanas dan kedondong sesuai selera.',
+                    'Potong cincau hitam menjadi dadu kecil.',
+                    'Goreng kacang tanah, tumbuk kasar.',
+                    'Dalam gelas atau mangkuk, susun pacar cina, cincau, potongan buah, dan kacang tanah.',
+                    'Tambahkan es batu yang telah diserut.',
+                    'Siram dengan susu kental manis dan sirup merah secukupnya. Aduk sebelum diminum.'
+                ]
+            },
+            {
+                id: 'bajigur_02',
+                title: 'Bajigur',
+                category: 'minuman',
+                image: 'https://via.placeholder.com/400x300.png?text=Bajigur',
+                description: 'Minuman hangat khas Sunda yang terbuat dari santan dan gula aren, dengan aroma pandan yang khas.',
+                ingredients: ['1 liter Santan', '250 gr Gula Aren', '2 cm Jahe', '2 cm Kayu Manis', '2 lbr Daun Pandan', 'Secubit Garam', 'Kacang Tanah Goreng', 'Nangka Potong'],
+                tools: ['Panci', 'Saringan', 'Mangkuk'],
+                steps: [
+                    'Memarkan jahe dan kayu manis agar aromanya keluar.',
+                    'Rebus santan bersama jahe, kayu manis, daun pandan, dan garam dengan api kecil. Aduk terus agar santan tidak pecah.',
+                    'Masukkan gula aren yang sudah disisir. Aduk hingga gula larut.',
+                    'Saring rebusan bajigur ke dalam mangkuk saji.',
+                    'Dalam gelas saji, beri potongan nangka dan kacang tanah goreng.',
+                    'Tuang bajigur panas ke dalam gelas. Sajikan selagi hangat.'
+                ]
+            }
+        ];
+
+        // --- DOM Elements ---
+        const searchInput = document.getElementById('searchInput');
+        const searchButton = document.getElementById('searchButton');
+        const searchResultsView = document.getElementById('searchResultsView');
+        const recipeDetailView = document.getElementById('recipeDetailView');
+        const recipeGrid = document.getElementById('recipeGrid');
+        const resultsTitle = document.getElementById('resultsTitle');
+        const recipeDetailContainer = document.getElementById('recipeDetail');
+
+        // --- Event Listeners ---
+        searchButton.addEventListener('click', handleSearch);
+        searchInput.addEventListener('keyup', (event) => {
+            if (event.key === 'Enter') {
+                handleSearch();
+            }
+        });
+
+        // --- Functions ---
+        
+        // Fungsi untuk menampilkan resep di grid
+        function displayRecipes(recipes) {
+            recipeGrid.innerHTML = ''; // Kosongkan grid sebelumnya
+            if (recipes.length === 0) {
+                recipeGrid.innerHTML = '<p style="text-align: center; font-size: 1.2rem; color: #777;">Resep tidak ditemukan. Coba kata kunci lain!</p>';
+                return;
+            }
+            recipes.forEach(recipe => {
+                const card = document.createElement('div');
+                card.className = 'recipe-card';
+                card.onclick = () => showRecipeDetail(recipe.id);
+                card.innerHTML = `
+                    <img src="${recipe.image}" alt="${recipe.title}">
+                    <div class="recipe-card-content">
+                        <h3>${recipe.title}</h3>
+                        <span class="category">${recipe.category.charAt(0).toUpperCase() + recipe.category.slice(1)}</span>
+                    </div>
+                `;
+                recipeGrid.appendChild(card);
+            });
+        }
+
+        // Fungsi untuk menangani pencarian
+        function handleSearch() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            let filteredRecipes = recipesData;
+
+            if (searchTerm) {
+                filteredRecipes = recipesData.filter(recipe =>
+                    recipe.title.toLowerCase().includes(searchTerm) ||
+                    recipe.description.toLowerCase().includes(searchTerm)
+                );
+                resultsTitle.textContent = `Hasil Pencarian untuk "${searchTerm}"`;
+            } else {
+                resultsTitle.textContent = 'Resep Unggulan';
+            }
+
+            showView('searchResultsView');
+            displayRecipes(filteredRecipes);
+        }
+
+        // Fungsi untuk menampilkan detail resep
+        function showRecipeDetail(recipeId) {
+            const recipe = recipesData.find(r => r.id === recipeId);
+            if (!recipe) return;
+
+            recipeDetailContainer.innerHTML = `
+                <a href="#" class="back-button" onclick="showView('searchResultsView'); return false;">← Kembali ke Daftar Resep</a>
+                <img src="${recipe.image}" alt="${recipe.title}">
+                <h2>${recipe.title}</h2>
+                <p>${recipe.description}</p>
+                
+                <div class="detail-section">
+                    <h3>Bahan-bahan</h3>
+                    <ul>
+                        ${recipe.ingredients.map(ing => `<li>${ing}</li>`).join('')}
+                    </ul>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Alat-alat</h3>
+                    <ul>
+                        ${recipe.tools.map(tool => `<li>${tool}</li>`).join('')}
+                    </ul>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Cara Pembuatan</h3>
+                    <ol>
+                        ${recipe.steps.map(step => `<li>${step}</li>`).join('')}
+                    </ol>
+                </div>
+            `;
+            
+            showView('recipeDetailView');
+        }
+
+        // Fungsi untuk mengganti tampilan (view)
+        function showView(viewId) {
+            document.querySelectorAll('.view').forEach(view => {
+                view.classList.remove('active');
+            });
+            document.getElementById(viewId).classList.add('active');
+        }
+
+        // --- Inisialisasi Halaman ---
+        // Tampilkan resep unggulan saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            // Tampilkan 3 resep pertama sebagai unggulan
+            const featuredRecipes = recipesData.slice(0, 3);
+            displayRecipes(featuredRecipes);
+        });
+
+    </script>
+</body>
+</html>
